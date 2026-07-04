@@ -1,75 +1,51 @@
-# 💼 Job Pipeline
+# AB-kalkylen · uthyrning
 
-A CRM-style Kanban board for tracking job applications — from discovery to offer.
+Interaktiv privatekonomisk simulator som jämför två scenarier för en uthyrningsverksamhet
+(prylar via Hygglo och liknande plattformar):
 
-![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?logo=vite)
-![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
+1. **Fortsätta privat** – överskottet beskattas som inkomst av tjänst/hobbyverksamhet
+   ovanpå befintlig anställning (inkl. egenavgifter och marginalskatt).
+2. **Starta aktiebolag** – moms, driftskostnader, administration, avskrivningar, lön,
+   arbetsgivaravgifter, bolagsskatt, utdelning (3:12/förenklingsregeln) och kvarhållen vinst.
 
-## Features
+## Funktioner
 
-- **Kanban pipeline** — Drag & drop cards between stages: Discovered → Applied → Interviewing → Offer / Rejected
-- **Detail panel** — Click any card to edit company, role, location, salary range, contact info, notes
-- **Search** — Filter by company, role, or location
-- **Persistent** — Data saved to localStorage (survives refresh)
-- **Import / Export** — Backup and restore your pipeline as JSON
-- **Zero dependencies** — Pure React, no UI libraries
+- **Översikt** – KPI:er (netto privat, netto via AB, skillnad i kr/%, break-even, kvar i
+  bolaget, återinvesteringskapacitet, moms- och admineffekt) samt fullständiga, transparenta
+  beräkningssteg för båda scenarierna.
+- **Min ekonomi / Uthyrningen** – alla antaganden är redigerbara: lön, kommunalskatt,
+  brytpunkt, marginalskatt, gränsbelopp, sparat utrymme, intäkter, kostnader, inköp,
+  momsandelar, avskrivningstid m.m.
+- **Scenarier** – fem färdiga nivåer (20/75/150/300/500 tkr) med rekommendation per nivå,
+  plus möjlighet att spara egna scenarier i webbläsaren.
+- **Känslighet** – sliders för alla nyckelantaganden, break-even-graf, ackumulerad
+  förmögenhet efter 1/3/5 år och tornado-diagram över vilka antaganden som driver resultatet.
+- **Slutsats** – regelbaserad ”AI-insikt” som förklarar resultatet på enkel svenska samt
+  jämförelse av uttagsvägar (lön vs utdelning vs behålla i bolaget).
+- Export till CSV och PDF (utskrift). All data sparas lokalt i webbläsaren – ingen backend.
 
-## Quick Start
+## Teknik
+
+React 18 · TypeScript · Tailwind CSS 4 · Recharts · Vite · localStorage
 
 ```bash
-# Install dependencies
 npm install
-
-# Start dev server
-npm run dev
+npm run dev     # utvecklingsserver på http://localhost:5173
+npm run build   # typkontroll + produktionsbygge till dist/
 ```
 
-Open [http://localhost:5173](http://localhost:5173)
+Appen är helt statisk och kan gratis-deployas på t.ex. Vercel eller Netlify
+(bygg med `npm run build`, servera `dist/`).
 
-## Deploy to Vercel (free)
+## Beräkningsmodellen
 
-1. Push this folder to a GitHub repo
-2. Go to [vercel.com](https://vercel.com) and sign in with GitHub
-3. Click **"Add New Project"** → import your repo
-4. Vercel auto-detects Vite — just click **Deploy**
-5. Done! You'll get a live URL like `your-project.vercel.app`
+Hela motorn ligger i [`src/lib/model.ts`](src/lib/model.ts) och är skriven som rena,
+transparenta funktioner med kommenterade steg – lätt att granska och justera.
+Fasta satser: bolagsskatt 20,6 %, arbetsgivaravgifter 31,42 %, utdelningsskatt 20 %
+inom gränsbeloppet, egenavgifter 28,97 %, moms 25 %. Allt annat är redigerbara antaganden.
 
-### Alternative: Deploy via Vercel CLI
+## Viktigt
 
-```bash
-npm i -g vercel
-vercel
-```
-
-## Deploy to Netlify (free)
-
-```bash
-npm run build
-# Drag the `dist` folder to https://app.netlify.com/drop
-```
-
-Or connect your GitHub repo for auto-deploys.
-
-## Custom Domain
-
-Both Vercel and Netlify support custom domains on their free tiers. Add your domain in the project settings after deploying.
-
-## Project Structure
-
-```
-job-pipeline/
-├── index.html          # Entry HTML
-├── package.json
-├── vite.config.js
-└── src/
-    ├── main.jsx        # React mount
-    └── App.jsx         # Full application (single component)
-```
-
-## Data Storage
-
-Data is stored in the browser's `localStorage`. To move your data between devices, use the **Export** / **Import** buttons in the top bar.
-
-## License
-
-MIT — use it however you like.
+Detta är en simuleringsmodell – inte juridisk rådgivning eller skatterådgivning. Modellen
+förenklar bl.a. 3:12-reglerna, jobbskatteavdrag och egenavgifternas exakta beräkning.
+Kontrollera med redovisningskonsult eller Skatteverket innan beslut.

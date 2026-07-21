@@ -1,21 +1,59 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Job Pipeline</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
-    <style>
-      * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { background: #0c0f1a; overflow: hidden; }
-      ::-webkit-scrollbar { width: 6px; height: 6px; }
-      ::-webkit-scrollbar-track { background: transparent; }
-      ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
-      ::-webkit-scrollbar-thumb:hover { background: #475569; }
-    </style>
+    <title>Brand Studio — Varumärkesverktyg</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
+    <!-- Google Fonts (with graceful fallback if offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Montserrat:wght@500;600;700;800&family=Oswald:wght@500;600;700&family=Fredoka:wght@500;600;700&family=Space+Mono:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- ============ SIDEBAR / NAV ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">BS</div>
+        <div class="brand-text">
+          <strong>Brand Studio</strong>
+          <span>Varumärkesverktyg</span>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-item" data-view="dashboard"><span class="ni">◧</span> Dashboard</button>
+        <button class="nav-item" data-view="names"><span class="ni">✱</span> Namn</button>
+        <button class="nav-item" data-view="slogans"><span class="ni">❝</span> Slogans</button>
+        <button class="nav-item" data-view="logos"><span class="ni">◆</span> Logotypstudio</button>
+        <button class="nav-item" data-view="merch"><span class="ni">👕</span> Merch Studio</button>
+        <button class="nav-item" data-view="compare"><span class="ni">⇄</span> Jämför</button>
+        <button class="nav-item" data-view="boards"><span class="ni">▦</span> Brand boards</button>
+        <button class="nav-item" data-view="settings"><span class="ni">⚙</span> Inställningar</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button class="btn ghost small" id="themeToggle" title="Växla ljust/mörkt läge">🌙 Mörkt läge</button>
+      </div>
+    </aside>
+
+    <!-- ============ MOBILE TOPBAR ============ -->
+    <header class="mobilebar">
+      <button class="hamburger" id="hamburger" aria-label="Meny">☰</button>
+      <span class="mb-title" id="mbTitle">Dashboard</span>
+      <button class="btn ghost small" id="themeToggleMobile" aria-label="Tema">🌙</button>
+    </header>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main" id="main">
+      <div id="view-root"><!-- rendered by app.js --></div>
+    </main>
+
+    <!-- ============ MODAL HOST ============ -->
+    <div class="modal-host" id="modalHost" aria-hidden="true"></div>
+    <!-- ============ TOASTS ============ -->
+    <div class="toast-host" id="toastHost"></div>
+
+    <script src="app.js"></script>
   </body>
 </html>
